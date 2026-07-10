@@ -29,9 +29,11 @@ export const HeroContent = () => {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mb-8 w-full flex flex-col items-start"
       >
-        <p className="text-text-main text-lg md:text-xl leading-relaxed font-light font-terminal max-w-xl">
-          An interactive journey through my work as a<br />
-          <span className="text-primary font-medium tracking-wide">ETL & Automation Engineer</span>
+        <p className="text-primary text-lg md:text-xl font-medium tracking-wide mb-2">
+          Interactive Engineering Portfolio
+        </p>
+        <p className="text-text-main text-sm md:text-base leading-relaxed font-light font-terminal max-w-xl text-muted/80">
+          Software Engineer <span className="text-primary/50 px-2">|</span> Backend Systems <span className="text-primary/50 px-2">|</span> ETL Pipelines <span className="text-primary/50 px-2">|</span> Automation <span className="text-primary/50 px-2">|</span> Document Intelligence
         </p>
       </motion.div>
     </div>

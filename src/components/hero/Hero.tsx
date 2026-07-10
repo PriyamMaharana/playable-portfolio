@@ -17,7 +17,7 @@ export const Hero = () => {
         <div className="w-full max-w-3xl relative">
           
           {/* Character positioned above the rightmost card (Passion) */}
-          <div className="absolute bottom-[100%] mb-4 right-[5%] md:right-[10%] lg:right-[8%] z-20 pointer-events-auto flex justify-center">
+          <div className="absolute bottom-[100%] mb-4 right-[-2rem] md:right-[-3.5rem] lg:right-[-4rem] z-20 pointer-events-auto flex justify-center">
             <HeroCharacter />
           </div>
 

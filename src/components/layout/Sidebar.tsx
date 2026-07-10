@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Home, Briefcase, Crosshair, Trophy, Terminal as TerminalIcon, User, Mail, Medal } from 'lucide-react';
+import { Home, Briefcase, Crosshair, Trophy, Terminal as TerminalIcon, User, Mail, Medal, Play, Cpu, FileText, Book } from 'lucide-react';
 
 export const Sidebar = () => {
   return (
@@ -42,19 +42,23 @@ export const Sidebar = () => {
             className="h-full bg-gradient-to-r from-success/50 to-success shadow-[0_0_10px_rgba(34,197,94,0.8)]"
           />
         </div>
-        <div className="text-[12px] text-text-main font-terminal">
+        <div className="text-[12px] text-text-main font-terminal w-full text-center mb-4">
           30 / <span className="text-muted">100 XP</span>
         </div>
+        
+
       </div>
 
       <div className="w-full h-px bg-border-main/50 mb-6 shrink-0" />
 
       {/* Navigation Section */}
-      <nav className="space-y-3 shrink-0">
+      <nav className="space-y-2 shrink-0">
         <NavItem icon={<Home />} label="LOBBY" active />
+
         <NavItem icon={<Briefcase />} label="PROJECTS" />
-        <NavItem icon={<Crosshair />} label="SKILLS" />
-        <NavItem icon={<Trophy />} label="ACHIEVEMENTS" />
+        <NavItem icon={<Cpu />} label="SKILLS" />
+        <NavItem icon={<FileText />} label="RESUME VAULT" />
+
         <NavItem icon={<TerminalIcon />} label="TERMINAL" />
         <NavItem icon={<Mail />} label="CONTACT" />
       </nav>
@@ -74,6 +78,9 @@ export const Sidebar = () => {
             <rect width="4" height="12" x="2" y="9"></rect>
             <circle cx="4" cy="4" r="2"></circle>
           </svg>
+        </a>
+        <a href="mailto:contact@priyammaharana.com" className="text-muted hover:text-primary hover:scale-110 transition-all">
+          <Mail className="w-5 h-5" />
         </a>
       </div>
 
