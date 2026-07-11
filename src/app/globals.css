@@ -57,3 +57,25 @@ code, pre, .terminal {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-border-main);
 }
+
+/* Material & Glassmorphism Utilities */
+.glass-panel {
+  background-color: color-mix(in srgb, var(--color-surface) 40%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.glass-edge {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.metal-gradient {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #020617 100%);
+}
+
+.will-change-transform {
+  will-change: transform, opacity;
+}

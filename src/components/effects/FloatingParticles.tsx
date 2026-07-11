@@ -3,78 +3,97 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
-interface Particle {
-  id: number;
-  width: number;
-  height: number;
-  left: number;
-  top: number;
-  duration: number;
-  xRange: number;
-  opacityRange: number;
-}
-
 export const FloatingParticles = () => {
-  const [particles, setParticles] = useState<Particle[]>([]);
+  const [isMounted, setIsMounted] = useState(false);
+  const [dustParticles, setDustParticles] = useState<any[]>([]);
+  const [steamVents, setSteamVents] = useState<any[]>([]);
 
   useEffect(() => {
-    // Generate dust particles
-    const generatedParticles = Array.from({ length: 25 }).map((_, i) => ({
-      id: i,
-      width: Math.random() * 2 + 1,
-      height: Math.random() * 2 + 1,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      duration: Math.random() * 30 + 30, // Much slower
-      xRange: Math.random() * 60 - 30,
-      opacityRange: Math.random() * 0.2 + 0.05,
+    // Generate micro fine dust
+    const generatedDustParticles = Array.from({ length: 250 }).map(() => ({
+      x: (Math.random() - 0.5) * 120, // Spread across wider width
+      y: Math.random() * 100, 
+      animX: (Math.random() - 0.5) * 20,
+      opacity: Math.random() * 0.1 + 0.05, // very faint
+      scale: Math.random() * 0.1 + 0.05, // extremely tiny
+      duration: 15 + Math.random() * 40, // very slow drift
+      delay: Math.random() * -30,
     }));
-    setParticles(generatedParticles);
+
+    // Generate occasional floor steam bursts
+    const generatedSteamVents = Array.from({ length: 6 }).map(() => ({
+      x: (Math.random() - 0.5) * 80, // along the corridor floor
+      duration: 6 + Math.random() * 5,
+      delay: Math.random() * -10,
+    }));
+
+    setDustParticles(generatedDustParticles);
+    setSteamVents(generatedSteamVents);
+    setIsMounted(true);
   }, []);
 
-  if (particles.length === 0) return null;
+  if (!isMounted) return null;
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none mix-blend-screen">
+    <div className="absolute inset-0 z-40 pointer-events-none overflow-hidden" style={{ transformStyle: 'preserve-3d' }}>
       
-      {/* Soft atmospheric fog */}
-      <motion.div
-        animate={{ x: [-50, 50, -50], opacity: [0.1, 0.2, 0.1] }}
-        transition={{ duration: 40, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[20%] left-[-20%] w-[140%] h-[60%] bg-primary/5 blur-[100px] rounded-[100%]"
-      />
-      
-      {/* Environmental Haze */}
-      <motion.div
-        animate={{ y: [-20, 20, -20], opacity: [0.1, 0.15, 0.1] }}
-        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-        className="absolute bottom-0 left-[-10%] w-[120%] h-[40%] bg-surface/20 blur-[80px]"
-      />
+      {/* COLD VOLUMETRIC HAZE */}
+      <div className="absolute inset-0 flex justify-center opacity-[0.10]">
+         <div className="w-[1800px] h-[150vh] bg-gradient-to-b from-white/5 to-transparent blur-[120px] transform translate-y-[-300px]" />
+      </div>
 
-      {/* Floating Dust Particles */}
-      {particles.map((p) => (
-        <motion.div
-          key={p.id}
-          className="absolute rounded-full bg-primary/40 blur-[1px]"
-          style={{
-            width: p.width + 'px',
-            height: p.height + 'px',
-            left: p.left + 'vw',
-            top: p.top + 'vh',
-          }}
-          animate={{
-            y: [0, -150, 0],
-            x: [0, p.xRange, 0],
-            opacity: [0, p.opacityRange, 0],
-            scale: [1, 1.5, 1]
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
+      {/* STEAM FROM FLOOR VENTS */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[3000px] h-[600px] pointer-events-none">
+        {steamVents.map((vent, i) => (
+          <motion.div
+            key={`steam-${i}`}
+            className="absolute bottom-[-100px] w-[400px] h-[600px] bg-gradient-to-t from-white/10 to-transparent blur-[60px] mix-blend-screen"
+            style={{ left: `${50 + vent.x}%` }}
+            animate={{
+              y: [0, -400],
+              opacity: [0, 0.15, 0],
+              scaleX: [0.5, 1.5, 2],
+            }}
+            transition={{
+              duration: vent.duration,
+              repeat: Infinity,
+              delay: vent.delay,
+              ease: "easeOut",
+            }}
+          />
+        ))}
+      </div>
+
+      {/* SUBTLE FLOOR MIST */}
+      <div className="absolute bottom-0 left-0 w-full h-[400px] bg-gradient-to-t from-white/5 to-transparent blur-[80px] mix-blend-screen opacity-20" />
+
+      {/* MICRO DUST MOTES (Realistic, catching the logical light) */}
+      <div className="absolute inset-0 w-full h-full">
+        {dustParticles.map((p, i) => (
+          <motion.div
+            key={`dust-${i}`}
+            className="absolute bg-white rounded-full mix-blend-screen shadow-[0_0_1px_#fff]"
+            style={{
+              left: `${50 + p.x}%`,
+              top: `${p.y}%`,
+              width: '1px',
+              height: '1px',
+            }}
+            animate={{
+              y: [0, -40, 0],
+              x: [0, p.animX, 0],
+              opacity: [0, p.opacity, 0],
+            }}
+            transition={{
+              duration: p.duration,
+              repeat: Infinity,
+              delay: p.delay,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
+
     </div>
   );
 };

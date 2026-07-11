@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Home, Briefcase, Crosshair, Trophy, Terminal as TerminalIcon, User, Mail, Medal, Play, Cpu, FileText, Book } from 'lucide-react';
+import { Home, Briefcase, Terminal as TerminalIcon, User, Mail, Medal, Cpu, FileText } from 'lucide-react';
 
 export const Sidebar = () => {
   return (
